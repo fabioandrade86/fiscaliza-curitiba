@@ -193,6 +193,12 @@ def main() -> None:
         # só para a prévia: valores lidos do SICONFI em 15/12/2026, soma conferida com o total oficial de cada ano
         hist = ler(RAIZ / "dados" / "preview" / "siconfi_dca.json", {}) or {}
         status["avisos"].append("Prévia: histórico por função lido do SICONFI (Tesouro) em 15/12/2026; os demais números chegam na primeira coleta")
+    parcial = ler(BRUTOS / "siconfi_rreo.json", {}) or {}
+    if not parcial and os.environ.get("PREVIEW") == "1":
+        # só para a prévia: totais de Curitiba lidos do RREO de 2026 (5º bimestre) em 15/12/2026
+        parcial = ler(RAIZ / "dados" / "preview" / "siconfi_rreo.json", {}) or {}
+    if parcial:
+        hist = dict(hist, parcial=parcial)
     gravar(SITE_DATA / "historico.json", hist)
     gravar(SITE_DATA / "emendas.json", ler(BRUTOS / "emendas.json", []) or [])
     gravar(SITE_DATA / "status.json", status)

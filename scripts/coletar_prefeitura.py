@@ -152,6 +152,64 @@ def historico() -> dict:
     return saida
 
 
+SICONFI_RREO = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo"
+FUNCOES = {"Legislativa", "Judiciária", "Essencial à Justiça", "Administração", "Defesa Nacional", "Segurança Pública",
+           "Relações Exteriores", "Assistência Social", "Previdência Social", "Saúde", "Trabalho", "Educação", "Cultura",
+           "Direitos da Cidadania", "Urbanismo", "Habitação", "Saneamento", "Gestão Ambiental", "Ciência e Tecnologia",
+           "Agricultura", "Organização Agrária", "Indústria", "Comércio e Serviços", "Comunicações", "Energia",
+           "Transporte", "Desporto e Lazer", "Encargos Especiais"}
+MES_DO_BIMESTRE = {1: "fevereiro", 2: "abril", 3: "junho", 4: "agosto", 5: "outubro", 6: "dezembro"}
+
+
+def rreo(id_ente: int, ano: int, periodo: int) -> list[dict]:
+    itens, offset = [], 0
+    while True:
+        corpo = get_json(SICONFI_RREO, params={"an_exercicio": ano, "nr_periodo": periodo, "co_tipo_demonstrativo": "RREO",
+                                               "no_anexo": "RREO-Anexo 02", "id_ente": id_ente, "limit": 5000, "offset": offset})
+        itens += corpo.get("items") or []
+        if not corpo.get("hasMore"):
+            return itens
+        offset += len(corpo.get("items") or [])
+
+
+def ano_em_curso() -> dict:
+    """Acumulado do ano atual pelo relatório bimestral (RREO Anexo 02), o bimestre mais recente publicado."""
+    saida = {}
+    for nome, ente in ENTES.items():
+        for periodo in range(6, 0, -1):
+            try:
+                linhas = rreo(ente, ANO_ATUAL, periodo)
+            except Exception as e:  # noqa: BLE001
+                print("  rreo", nome, periodo, e)
+                continue
+            if not linhas:
+                continue
+            total, funcoes, vistos = {}, defaultdict(dict), set()
+            for l in linhas:
+                if (l.get("cod_conta") or "") != "RREO2TotalDespesas":
+                    continue
+                conta = (l.get("conta") or "").strip()
+                col = (l.get("coluna") or "").lower()
+                chave = ("dotacao" if col.startswith("dotação atualizada") else
+                         "empenhado" if "empenhadas até o bimestre" in col else
+                         "liquidado" if "liquidadas até o bimestre" in col else None)
+                if not chave:
+                    continue
+                if conta.upper().startswith("DESPESAS (EXCETO INTRA"):
+                    total.setdefault(chave, numero(l.get("valor")))
+                elif conta in FUNCOES and (chave, conta) not in vistos:
+                    vistos.add((chave, conta))
+                    funcoes[conta][chave] = numero(l.get("valor"))
+            if total:
+                soma = sum(f.get("empenhado", 0) for f in funcoes.values())
+                saida[nome] = {"ano": str(ANO_ATUAL), "bimestre": periodo, "ate": MES_DO_BIMESTRE[periodo],
+                               "total": arred(total),
+                               "porFuncao": {f: arred(v) for f, v in sorted(funcoes.items(), key=lambda kv: -kv[1].get("empenhado", 0))},
+                               "somaConfere": abs(soma - total.get("empenhado", 0)) < 1}
+                break
+    return saida
+
+
 def main() -> None:
     try:
         p = prefeitura()
@@ -166,6 +224,12 @@ def main() -> None:
         registrar_fonte("siconfi_dca", n > 0, "Despesa por função, Curitiba e Paraná (DCA)", n, SICONFI)
     except Exception as e:  # noqa: BLE001
         registrar_fonte("siconfi_dca", False, str(e)[:200], 0, SICONFI)
+    try:
+        r = ano_em_curso()
+        gravar(BRUTOS / "siconfi_rreo.json", r)
+        registrar_fonte("siconfi_rreo", bool(r), f"Acumulado de {ANO_ATUAL} pelo relatório bimestral (RREO)", len(r), SICONFI_RREO)
+    except Exception as e:  # noqa: BLE001
+        registrar_fonte("siconfi_rreo", False, str(e)[:200], 0, SICONFI_RREO)
 
 
 if __name__ == "__main__":

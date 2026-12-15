@@ -1,0 +1,14 @@
+{
+ "curitiba": {
+  "ano": "2026",
+  "bimestre": 5,
+  "ate": "outubro",
+  "total": {
+   "dotacao": 16128739204.53,
+   "empenhado": 11336285306.06,
+   "liquidado": 10080029363.79
+  },
+  "porFuncao": {},
+  "somaConfere": false
+ }
+}

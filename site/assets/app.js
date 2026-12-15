@@ -131,6 +131,8 @@ function telaInicio() {
   const soma = a => Object.values(cwb[a] || {}).reduce((s, f) => s + (f.empenhado || 0), 0);
   let titulo = 'Acompanhe o dinheiro e os políticos de Curitiba';
   let kpis = '', grafico = vazio('O histórico de gastos aparece depois da primeira coleta do Tesouro Nacional.');
+  const pc = (D.hist.parcial || {}).curitiba;
+  const kpiParcial = pc && pc.total ? `<div class="kpi g"><big>${brl(pc.total.empenhado)}</big><small>empenhado em ${esc(pc.ano)} até ${esc(pc.ate)} (${pct(pc.total.empenhado, pc.total.dotacao)} do orçamento)</small></div>` : '';
   if (ult) {
     const tot = soma(ult), sau = (cwb[ult]['Saúde'] || {}).empenhado || 0, edu = (cwb[ult]['Educação'] || {}).empenhado || 0;
     titulo = `Curitiba empenhou ${brl(tot)} em ${ult}, e a saúde ficou com ${pct(sau, tot)}`;
@@ -138,7 +140,7 @@ function telaInicio() {
       <div class="kpi r"><big>${brl(tot)}</big><small>despesa empenhada em ${ult}${pri !== ult ? `, ${soma(pri) ? (tot > soma(pri) ? '+' : '') + pct(tot - soma(pri), soma(pri)) : ''} desde ${pri}` : ''}</small></div>
       <div class="kpi b"><big>${brl(sau)}</big><small>saúde em ${ult}</small></div>
       <div class="kpi a"><big>${brl(edu)}</big><small>educação em ${ult}</small></div>
-      <div class="kpi g"><big>${nf.format(D.politicos.length)}</big><small>políticos acompanhados, da Câmara Municipal ao Senado</small></div></div>`;
+      ${kpiParcial || `<div class="kpi g"><big>${nf.format(D.politicos.length)}</big><small>políticos acompanhados, da Câmara Municipal ao Senado</small></div>`}</div>`;
     const top = Object.keys(cwb[ult]).slice(0, 8);
     grafico = `<h2>Onde a Prefeitura mais gasta</h2><p class="meta">Despesa empenhada por área (função de governo), valores de cada ano. Fonte: Tesouro Nacional, SICONFI, Declaração de Contas Anuais.</p>
       ${legenda(anos)}${barras(top.map(f => ({ r: f, v: anos.map(a => (cwb[a][f] || {}).empenhado || 0), nomes: anos })))}
@@ -181,6 +183,13 @@ function telaCuritiba() {
     ${lista.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Ação</th><th>Órgão</th><th>Orçado</th><th>Empenhado</th><th>Pago</th></tr></thead><tbody>
     ${lista.slice(0, 60).map(o => `<tr><td>${esc(o.acao)}${o.bairros.map(b => ` <span class="tag">${esc(b)}</span>`).join('')}</td><td>${esc(o.orgao)}</td><td class="n">${brl(o.orcadoAtualizado)}</td><td class="n">${brl(o.empenhado)}</td><td class="n">${brl(o.pago)}</td></tr>`).join('')}
     </tbody></table></div>` : vazio(bsel ? `Nenhuma ação de investimento cita ${esc(bsel)} no nome.` : 'Sem ações de investimento na última posição.')}`;
+  } else if ((D.hist.parcial || {}).curitiba) {
+    const pc = D.hist.parcial.curitiba, t = pc.total || {}, fs = Object.entries(pc.porFuncao || {});
+    h += `<p class="meta">Acumulado de ${esc(pc.ano)} até ${esc(pc.ate)} (${pc.bimestre}º bimestre), sem as despesas entre órgãos da própria Prefeitura. Fonte: Tesouro Nacional, SICONFI, Relatório Resumido da Execução Orçamentária.</p>
+    <div class="kpis"><div class="kpi"><big>${brl(t.dotacao)}</big><small>orçamento atualizado de ${esc(pc.ano)}</small></div>
+    <div class="kpi b"><big>${brl(t.empenhado)}</big><small>empenhado até ${esc(pc.ate)} (${pct(t.empenhado, t.dotacao)} do orçamento)</small></div>
+    <div class="kpi g"><big>${brl(t.liquidado)}</big><small>liquidado até ${esc(pc.ate)}, serviço ou compra já entregue</small></div></div>
+    ${fs.length ? `<h3>Por área</h3>${barras(fs.slice(0, 14).map(([r, v]) => ({ r, v: v.empenhado || 0 })))}` : vazio('A divisão por área, órgão e obra de ' + esc(pc.ano) + ' chega na primeira coleta automática.')}`;
   } else {
     h += vazio('Os saldos do orçamento deste ano (orçado, empenhado e pago, por área, órgão e obra) chegam na primeira coleta automática, que lê os arquivos mensais da Prefeitura.');
   }
@@ -340,6 +349,8 @@ function telaEstado() {
     h += `<h2>O Estado empenhou ${brl(tot)} em ${ult}</h2><p class="meta">Despesa por área. Fonte: Tesouro Nacional, SICONFI (DCA Anexo I-E).</p>
     ${legenda(['Pago', 'Empenhado'])}${barras(Object.entries(pr[ult]).slice(0, 14).map(([r, v]) => ({ r, v: [v.pago || 0, v.empenhado], nomes: ['pago', 'empenhado'] })))}`;
   } else h += vazio('O gasto do Estado por área chega na primeira coleta.');
+  const pp = (D.hist.parcial || {}).parana;
+  if (pp && pp.total) h += `<p>Em ${esc(pp.ano)}, até ${esc(pp.ate)}, o Estado empenhou <b>${brl(pp.total.empenhado)}</b>, ${pct(pp.total.empenhado, pp.total.dotacao)} do orçamento atualizado. Fonte: SICONFI, RREO.</p>`;
   h += `<h2>Emendas federais com destino a Curitiba</h2>`;
   if (emendas.length) {
     const por = {}; emendas.forEach(e => { por[e.autor] = (por[e.autor] || 0) + e.pago; });
@@ -356,7 +367,7 @@ function telaFontes() {
   const NOMES = { camara_deputados: 'Câmara dos Deputados: deputados', camara_despesas: 'Câmara: cota parlamentar', camara_proposicoes: 'Câmara: proposições',
     camara_votacoes: 'Câmara: votações', senado_senadores: 'Senado: senadores', senado_materias: 'Senado: matérias', senado_ceaps: 'Senado: cota parlamentar',
     alep_deputados: 'ALEP: deputados', alep_proposicoes: 'ALEP: proposições', alep_diarias: 'ALEP: diárias', alep_verba: 'ALEP: verba de ressarcimento',
-    prefeitura_saldos: 'Prefeitura: saldos orçamentários', siconfi_dca: 'Tesouro: contas anuais', tse_2024: 'TSE: votos de 2024', tse_2022: 'TSE: votos de 2022', emendas: 'Portal da Transparência: emendas' };
+    prefeitura_saldos: 'Prefeitura: saldos orçamentários', siconfi_dca: 'Tesouro: contas anuais', siconfi_rreo: 'Tesouro: acumulado do ano (RREO)', tse_2024: 'TSE: votos de 2024', tse_2022: 'TSE: votos de 2022', emendas: 'Portal da Transparência: emendas' };
   const linhasT = Object.entries(f).map(([k, v]) => `<tr><td>${esc(NOMES[k] || k)}</td><td class="${v.ok ? 'ok' : 'erro'}">${v.ok ? 'Funcionou' : 'Não leu'}</td><td>${esc(v.mensagem)}</td><td class="n">${nf.format(v.registros || 0)}</td><td>${dataBR(v.sucesso || '') || '–'}</td></tr>`).join('');
   return `<div class="w"><h1>De onde vêm os dados</h1>${avisos()}
   <p>Atualizado em ${dataBR((D.status || {}).gerado || '')}. A coleta roda sozinha no GitHub todo dia; os votos do TSE rodam sob demanda.</p>
