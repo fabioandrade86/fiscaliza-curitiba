@@ -1,0 +1,61 @@
+name: Atualizar dados e publicar
+
+on:
+  schedule:
+    - cron: "30 9 * * *"   # todo dia, 6h30 em Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", "scripts/**", "dados/semente/**", "dados/manual/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Coletar (cada fonte que falhar fica registrada em status.json; as outras seguem)
+        working-directory: scripts
+        env:
+          PORTAL_TRANSPARENCIA_KEY: ${{ secrets.PORTAL_TRANSPARENCIA_KEY }}
+        run: |
+          python coletar_camara.py    || true
+          python coletar_senado.py    || true
+          python coletar_alep.py      || true
+          python coletar_prefeitura.py || true
+          python coletar_emendas.py   || true
+          python montar.py
+      - name: Guardar os dados no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/brutos site/data
+          git diff --cached --quiet || git commit -m "Atualiza dados $(date -u +%Y-%m-%d)"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publicar:
+    needs: coletar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

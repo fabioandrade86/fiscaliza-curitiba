@@ -1,0 +1,39 @@
+{
+ "fonte": "API de dados abertos do Senado, senador/lista/atual (UF PR)",
+ "conferido": "2026-12-15",
+ "itens": [
+  {
+   "id": "sen-345",
+   "idFonte": 345,
+   "nome": "Flávio Arns",
+   "partido": "PSB",
+   "cargo": "Senador(a)",
+   "esfera": "senado",
+   "participacao": "Titular",
+   "foto": "https://www.senado.leg.br/senadores/img/fotos-oficiais/senador345.jpg",
+   "fonte": "https://www25.senado.leg.br/web/senadores/senador/-/perfil/345"
+  },
+  {
+   "id": "sen-5924",
+   "idFonte": 5924,
+   "nome": "Oriovisto Guimarães",
+   "partido": "PSDB",
+   "cargo": "Senador(a)",
+   "esfera": "senado",
+   "participacao": "Titular",
+   "foto": "https://www.senado.leg.br/senadores/img/fotos-oficiais/senador5924.jpg",
+   "fonte": "https://www25.senado.leg.br/web/senadores/senador/-/perfil/5924"
+  },
+  {
+   "id": "sen-6331",
+   "idFonte": 6331,
+   "nome": "Sergio Moro",
+   "partido": "PL",
+   "cargo": "Senador(a)",
+   "esfera": "senado",
+   "participacao": "Titular",
+   "foto": "https://www.senado.leg.br/senadores/img/fotos-oficiais/senador6331.jpg",
+   "fonte": "https://www25.senado.leg.br/web/senadores/senador/-/perfil/6331"
+  }
+ ]
+}

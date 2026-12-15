@@ -1,0 +1,439 @@
+{
+ "fonte": "Site da Assembleia Legislativa do Paraná, página Conheça os deputados",
+ "conferido": "2026-12-15",
+ "itens": [
+  {
+   "id": "alep-alexandre-curi",
+   "nome": "Alexandre Curi",
+   "partido": "REP",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca",
+   "observacao": "Presidente da Assembleia"
+  },
+  {
+   "id": "alep-gugu-bueno",
+   "nome": "Gugu Bueno",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-maria-victoria",
+   "nome": "Maria Victoria",
+   "partido": "PP",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-flavia-francischini",
+   "nome": "Flávia Francischini",
+   "partido": "PL",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-moacyr-fadel",
+   "nome": "Moacyr Fadel",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-gilson-de-souza",
+   "nome": "Gilson De Souza",
+   "partido": "PL",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-requiao-filho",
+   "nome": "Requião Filho",
+   "partido": "PDT",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-alexandre-amaro",
+   "nome": "Alexandre Amaro",
+   "partido": "REP",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-goura",
+   "nome": "Goura",
+   "partido": "PDT",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-adao-litro",
+   "nome": "Adão Litro",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-ademar-traiano",
+   "nome": "Ademar Traiano",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-alisson-wandscheer",
+   "nome": "Alisson Wandscheer",
+   "partido": "PP",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-ana-julia",
+   "nome": "Ana Júlia",
+   "partido": "PT",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-anibelli-neto",
+   "nome": "Anibelli Neto",
+   "partido": "MDB",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-arilson-maroldi-chiorato",
+   "nome": "Arilson Maroldi Chiorato",
+   "partido": "PT",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-artagao-junior",
+   "nome": "Artagão Júnior",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-batatinha",
+   "nome": "Batatinha",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-cantora-mara-lima",
+   "nome": "Cantora Mara Lima",
+   "partido": "REP",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-cloara-pinheiro",
+   "nome": "Cloara Pinheiro",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-cobra-reporter",
+   "nome": "Cobra Repórter",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-cristina-silvestri",
+   "nome": "Cristina Silvestri",
+   "partido": "PP",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-delegado-jacovos",
+   "nome": "Delegado Jacovós",
+   "partido": "PL",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-denian-couto",
+   "nome": "Denian Couto",
+   "partido": "PL",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-do-carmo",
+   "nome": "Do Carmo",
+   "partido": "PODE",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-doutor-antenor",
+   "nome": "Doutor Antenor",
+   "partido": "PT",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-dr-leonidas",
+   "nome": "Dr. Leônidas",
+   "partido": "PP",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-evandro-araujo",
+   "nome": "Evandro Araújo",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-fabio-oliveira",
+   "nome": "Fabio Oliveira",
+   "partido": "NOVO",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-gilberto-ribeiro",
+   "nome": "Gilberto Ribeiro",
+   "partido": "PL",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-hussein-bakri",
+   "nome": "Hussein Bakri",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-jairo-tamura",
+   "nome": "Jairo Tamura",
+   "partido": "PL",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-luciana-rafagnin",
+   "nome": "Luciana Rafagnin",
+   "partido": "PT",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-luis-corti",
+   "nome": "Luis Corti",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-luiz-claudio-romanelli",
+   "nome": "Luiz Claudio Romanelli",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-luiz-fernando-guerra",
+   "nome": "Luiz Fernando Guerra",
+   "partido": "NOVO",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-mabel-canto",
+   "nome": "Mabel Canto",
+   "partido": "PP",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-marcelo-rangel",
+   "nome": "Marcelo Rangel",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-secretaria-marcia",
+   "nome": "Secretária Márcia",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-marcio-nunes",
+   "nome": "Marcio Nunes",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-marcio-pacheco",
+   "nome": "Marcio Pacheco",
+   "partido": "REP",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-marli-paulino",
+   "nome": "Marli Paulino",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-matheus-vermelho",
+   "nome": "Matheus Vermelho",
+   "partido": "PL",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-mauro-moraes",
+   "nome": "Mauro Moraes",
+   "partido": "PL",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-ney-leprevost",
+   "nome": "Ney Leprevost",
+   "partido": "REP",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-paulo-gomes",
+   "nome": "Paulo Gomes",
+   "partido": "PL",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-pedro-paulo-bazana",
+   "nome": "Pedro Paulo Bazana",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-professor-lemos",
+   "nome": "Professor Lemos",
+   "partido": "PT",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-renato-freitas",
+   "nome": "Renato Freitas",
+   "partido": "PT",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-ricardo-arruda",
+   "nome": "Ricardo Arruda",
+   "partido": "PL",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-samuel-dantas",
+   "nome": "Samuel Dantas",
+   "partido": "PL",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-soldado-adriano-jose",
+   "nome": "Soldado Adriano José",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-tercilio-turini",
+   "nome": "Tercilio Turini",
+   "partido": "MDB",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-thiago-buhrer",
+   "nome": "Thiago Bührer",
+   "partido": "PSD",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  },
+  {
+   "id": "alep-delegado-tito-barichello",
+   "nome": "Delegado Tito Barichello",
+   "partido": "PL",
+   "cargo": "Deputado(a) estadual",
+   "esfera": "estadual",
+   "fonte": "https://www.assembleia.pr.leg.br/deputados/conheca"
+  }
+ ]
+}

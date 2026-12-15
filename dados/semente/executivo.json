@@ -1,0 +1,24 @@
+{
+ "fonte": "Resultados oficiais das eleições de 2022 (estado) e 2024 (município)",
+ "conferido": "2026-12-15",
+ "itens": [
+  {
+   "id": "pref-eduardo-pimentel",
+   "nome": "Eduardo Pimentel",
+   "partido": "PSD",
+   "cargo": "Prefeito de Curitiba",
+   "esfera": "prefeito",
+   "mandato": "2025–2028",
+   "fonte": "https://www.curitiba.pr.gov.br"
+  },
+  {
+   "id": "gov-ratinho-junior",
+   "nome": "Ratinho Junior",
+   "partido": "PSD",
+   "cargo": "Governador do Paraná",
+   "esfera": "governador",
+   "mandato": "2023–2026",
+   "fonte": "https://www.aen.pr.gov.br"
+  }
+ ]
+}

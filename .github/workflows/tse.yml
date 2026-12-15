@@ -1,0 +1,38 @@
+name: Votos por bairro (TSE)
+
+# Arquivos grandes (centenas de MB). Rode à mão em Actions > "Votos por bairro" > Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      anos:
+        description: "Anos de eleição, separados por espaço"
+        default: "2024 2022"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  tse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - working-directory: scripts
+        run: |
+          python coletar_tse.py ${{ github.event.inputs.anos }}
+          python montar.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/brutos site/data
+          git diff --cached --quiet || git commit -m "Votos por bairro (TSE)"
+          git push
+      - name: Republicar o site
+        run: gh workflow run atualizar.yml
+        env:
+          GH_TOKEN: ${{ github.token }}

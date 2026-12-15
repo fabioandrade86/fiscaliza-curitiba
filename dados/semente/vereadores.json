@@ -1,0 +1,411 @@
+{
+ "fonte": "Resultado da eleição municipal de 2024 (TSE), lista conferida na imprensa; recontagem do TRE-PR noticiada em 29/07/2026",
+ "conferido": "2026-12-15",
+ "aviso": "Partido mostrado é o da eleição de 2024. Vários vereadores trocaram de partido depois. Em 29/07/2026 o TRE-PR refez a conta das vagas depois da cassação da chapa do PMB. A imprensa informou que a Câmara ainda não tinha sido notificada; a posse dos novos nomes falta confirmar.",
+ "itens": [
+  {
+   "id": "ver-jasson-goulart",
+   "nome": "Jasson Goulart",
+   "partido": "REPUBLICANOS",
+   "partidoNaEleicao": "REPUBLICANOS",
+   "votos2024": 21684,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-guilherme-kilter",
+   "nome": "Guilherme Kilter",
+   "partido": "NOVO",
+   "partidoNaEleicao": "NOVO",
+   "votos2024": 16664,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-da-costa-do-perdeu-pia",
+   "nome": "Da Costa do Perdeu Piá",
+   "partido": "UNIÃO",
+   "partidoNaEleicao": "UNIÃO",
+   "votos2024": 15014,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-delegada-tathiana",
+   "nome": "Delegada Tathiana",
+   "partido": "UNIÃO",
+   "partidoNaEleicao": "UNIÃO",
+   "votos2024": 12515,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-joao-bettega",
+   "nome": "João Bettega",
+   "partido": "UNIÃO",
+   "partidoNaEleicao": "UNIÃO",
+   "votos2024": 12346,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-bruno-secco",
+   "nome": "Bruno Secco",
+   "partido": "PMB",
+   "partidoNaEleicao": "PMB",
+   "votos2024": 11436,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br",
+   "situacao": "Perde a vaga após recontagem do TRE-PR (posse do substituto a confirmar)"
+  },
+  {
+   "id": "ver-marcelo-fachinello",
+   "nome": "Marcelo Fachinello",
+   "partido": "PODE",
+   "partidoNaEleicao": "PODE",
+   "votos2024": 10812,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-serginho-do-posto",
+   "nome": "Serginho do Posto",
+   "partido": "PSD",
+   "partidoNaEleicao": "PSD",
+   "votos2024": 10703,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-andressa-bianchessi",
+   "nome": "Andressa Bianchessi",
+   "partido": "UNIÃO",
+   "partidoNaEleicao": "UNIÃO",
+   "votos2024": 10443,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-marcos-vieira",
+   "nome": "Marcos Vieira",
+   "partido": "PDT",
+   "partidoNaEleicao": "PDT",
+   "votos2024": 10405,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-beto-moraes",
+   "nome": "Beto Moraes",
+   "partido": "PSD",
+   "partidoNaEleicao": "PSD",
+   "votos2024": 10142,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-tico-kuzma",
+   "nome": "Tico Kuzma",
+   "partido": "PSD",
+   "partidoNaEleicao": "PSD",
+   "votos2024": 10042,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-leonidas-dias",
+   "nome": "Leonidas Dias",
+   "partido": "PODE",
+   "partidoNaEleicao": "PODE",
+   "votos2024": 9835,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-nori-seto",
+   "nome": "Nori Seto",
+   "partido": "PP",
+   "partidoNaEleicao": "PP",
+   "votos2024": 9329,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-angelo-vanhoni",
+   "nome": "Angelo Vanhoni",
+   "partido": "PT",
+   "partidoNaEleicao": "PT",
+   "votos2024": 9176,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-indiara-barbosa",
+   "nome": "Indiara Barbosa",
+   "partido": "NOVO",
+   "partidoNaEleicao": "NOVO",
+   "votos2024": 9106,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-pier",
+   "nome": "Pier",
+   "partido": "PP",
+   "partidoNaEleicao": "PP",
+   "votos2024": 8218,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-eder-borges",
+   "nome": "Eder Borges",
+   "partido": "PL",
+   "partidoNaEleicao": "PL",
+   "votos2024": 8011,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-meri-martins",
+   "nome": "Meri Martins",
+   "partido": "REPUBLICANOS",
+   "partidoNaEleicao": "REPUBLICANOS",
+   "votos2024": 7938,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-zezinho-sabara",
+   "nome": "Zezinho Sabará",
+   "partido": "PSD",
+   "partidoNaEleicao": "PSD",
+   "votos2024": 7740,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-olimpio-mundo-polarizado",
+   "nome": "Olimpio - Mundo Polarizado",
+   "partido": "PL",
+   "partidoNaEleicao": "PL",
+   "votos2024": 7732,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-rafaela-lupion",
+   "nome": "Rafaela Lupion",
+   "partido": "PSD",
+   "partidoNaEleicao": "PSD",
+   "votos2024": 7259,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-professor-euler",
+   "nome": "Professor Euler",
+   "partido": "MDB",
+   "partidoNaEleicao": "MDB",
+   "votos2024": 7257,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-lais-leao",
+   "nome": "Laís Leão",
+   "partido": "PDT",
+   "partidoNaEleicao": "PDT",
+   "votos2024": 6954,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-sidnei-toaldo",
+   "nome": "Sidnei Toaldo",
+   "partido": "PRD",
+   "partidoNaEleicao": "PRD",
+   "votos2024": 6659,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-toninho-da-farmacia",
+   "nome": "Toninho da Farmácia",
+   "partido": "PSD",
+   "partidoNaEleicao": "PSD",
+   "votos2024": 6627,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br",
+   "situacao": "Perde a vaga após recontagem do TRE-PR (posse do substituto a confirmar)"
+  },
+  {
+   "id": "ver-carlise-kwiatkowski",
+   "nome": "Carlise Kwiatkowski",
+   "partido": "PL",
+   "partidoNaEleicao": "PL",
+   "votos2024": 6384,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-professora-angela",
+   "nome": "Professora Angela",
+   "partido": "PSOL",
+   "partidoNaEleicao": "PSOL",
+   "votos2024": 6294,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-fernando-klinger",
+   "nome": "Fernando Klinger",
+   "partido": "PL",
+   "partidoNaEleicao": "PL",
+   "votos2024": 6288,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-hernani",
+   "nome": "Hernani",
+   "partido": "REPUBLICANOS",
+   "partidoNaEleicao": "REPUBLICANOS",
+   "votos2024": 6267,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-amalia-tortato",
+   "nome": "Amália Tortato",
+   "partido": "NOVO",
+   "partidoNaEleicao": "NOVO",
+   "votos2024": 6206,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-giorgia-prates-mandata-preta",
+   "nome": "Giorgia Prates - Mandata Preta",
+   "partido": "PT",
+   "partidoNaEleicao": "PT",
+   "votos2024": 6070,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-renan-ceschin",
+   "nome": "Renan Ceschin",
+   "partido": "PODE",
+   "partidoNaEleicao": "PODE",
+   "votos2024": 5826,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-tiago-zeglin",
+   "nome": "Tiago Zeglin",
+   "partido": "MDB",
+   "partidoNaEleicao": "MDB",
+   "votos2024": 5652,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-vanda-de-assis",
+   "nome": "Vanda de Assis",
+   "partido": "PT",
+   "partidoNaEleicao": "PT",
+   "votos2024": 5006,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-lorens-nogueira",
+   "nome": "Lórens Nogueira",
+   "partido": "PP",
+   "partidoNaEleicao": "PP",
+   "votos2024": 4727,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-bruno-rossi",
+   "nome": "Bruno Rossi",
+   "partido": "AGIR",
+   "partidoNaEleicao": "AGIR",
+   "votos2024": 3824,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-camilla-gonda",
+   "nome": "Camilla Gonda",
+   "partido": "PSB",
+   "partidoNaEleicao": "PSB",
+   "votos2024": 3062,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-matteus-henrique",
+   "nome": "Matteus Henrique",
+   "partido": "PT",
+   "partidoNaEleicao": "PT",
+   "votos2024": 4445,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "situacao": "Entra após recontagem do TRE-PR (posse a confirmar)",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  },
+  {
+   "id": "ver-dalton-borba",
+   "nome": "Dalton Borba",
+   "partido": "SOLIDARIEDADE",
+   "partidoNaEleicao": "SOLIDARIEDADE",
+   "votos2024": 4240,
+   "cargo": "Vereador(a)",
+   "esfera": "vereador",
+   "situacao": "Entra após recontagem do TRE-PR (posse a confirmar)",
+   "fonte": "https://www.curitiba.pr.leg.br"
+  }
+ ]
+}

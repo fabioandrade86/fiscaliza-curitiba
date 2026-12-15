@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De olho em Curitiba</title>
+<meta name="claude:search" content="Painel cívico que mostra onde vai o dinheiro da Prefeitura de Curitiba e do Paraná, quem são os vereadores, deputados e senadores, o que eles propõem e quem foi mais votado em cada bairro. Tem filtros por tema, bairro, partido e político, gráficos de barras e páginas por político. Lembra um painel de transparência ou observatório social, com visual de mapa de linhas de ônibus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0c1410);--ink:light-dark(#0f1a14,#eef4f0);--mute:light-dark(#52605a,#9db0a6);
+ --line:light-dark(#dfe7e2,#22302a);--panel:light-dark(#f2f7f4,#121d18);
+ /* verde de Curitiba e do Paraná, azul do Paraná e do Brasil, amarelo do Brasil */
+ --cwb:light-dark(#00703c,#3ccf86);--pr:light-dark(#1d4ea3,#7aa2ff);--br:#f5c400;--br-ink:light-dark(#7a5d00,#f5c400);
+ --topo:#00612f;
+ --b1:light-dark(#a9c2f0,#27457f);--b2:light-dark(#4f7fd6,#4d79d1);--b3:light-dark(#163f8a,#a9c2f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pr)}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,5vw,50px)}h2{font-size:clamp(24px,3.2vw,34px);margin-top:1.6em}h3{font-size:19px;margin-top:1.2em}
+p{max-width:70ch}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header{background:var(--topo);color:#fff;border-bottom:5px solid var(--br);box-shadow:0 5px 0 #1d4ea3;position:sticky;top:0;z-index:5}
+header .w{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding-block:12px}
+header b{font-size:20px;font-weight:800;margin-right:auto}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:600;white-space:nowrap}
+nav a[aria-current]{background:#fff;color:var(--topo)}
+nav a:hover{background:rgba(255,255,255,.15)}
+@media(max-width:760px){header .w{padding-block:8px}header b{font-size:18px}nav{width:100%;margin-inline:-6px;scroll-snap-type:x proximity}nav a{scroll-snap-align:start;padding:9px 11px}}
+main{padding-bottom:64px}
+.hero{background:var(--panel);border-bottom:1px solid var(--line);padding:28px 0 20px}
+.mapa{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:20px 0 4px;padding:0}
+.mapa li{position:relative;text-align:center;padding-top:34px}
+.mapa li::before{content:"";position:absolute;top:11px;left:0;right:0;height:12px;background:var(--c)}
+.mapa li:first-child::before{left:50%;border-radius:6px 0 0 6px}.mapa li:last-child::before{right:50%}
+.mapa li::after{content:"";position:absolute;top:3px;left:calc(50% - 14px);width:28px;height:28px;border-radius:50%;background:var(--bg);border:5px solid var(--ink);box-sizing:border-box}
+.mapa a{font-weight:600;color:var(--ink);text-decoration:none;display:block;padding:6px 4px;min-height:44px}
+.mapa a:hover{text-decoration:underline}
+.mapa small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+@media(max-width:760px){.mapa{grid-template-columns:1fr;margin-top:12px}
+ .mapa li{text-align:left;padding:0 0 0 46px}
+ .mapa li::before{top:0;bottom:0;left:12px;right:auto;width:12px;height:auto}
+ .mapa li:first-child::before{top:50%;left:12px;border-radius:6px 6px 0 0}.mapa li:last-child::before{bottom:50%;right:auto}
+ .mapa li::after{top:calc(50% - 14px);left:4px}
+ .mapa a{padding:10px 0}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:18px 0}
+.kpi{border-top:4px solid var(--ink);padding:10px 0}
+.kpi big{display:block;font-size:clamp(26px,3.4vw,36px);font-weight:800;line-height:1.1}
+.kpi small{color:var(--mute)}
+.kpi.r{border-color:var(--cwb)}.kpi big{color:var(--ink)}.kpi.b{border-color:var(--pr)}.kpi.a{border-color:var(--br)}.kpi.g{border-color:var(--cwb)}
+.aviso{border-left:4px solid var(--br);background:var(--panel);padding:10px 14px;margin:14px 0;border-radius:0 8px 8px 0}
+.vazio{border:2px dashed var(--line);border-radius:12px;padding:18px;color:var(--mute)}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:4px 0}
+.bar .r{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .t{display:grid;gap:2px}
+.bar i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--pr);min-width:2px}
+.bar i.s1{background:var(--b1)}.bar i.s2{background:var(--b2)}.bar i.s3{background:var(--b3)}
+.bar i.d{background:var(--cwb)}
+.bar i.y{background:var(--br)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .t{grid-column:1/-1;order:3}}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:6px 0}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.card{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit}
+.card:hover{border-color:var(--pr)}
+.ava{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--c,#555);overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:cover}
+.card small,.meta{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);margin:2px 4px 2px 0}
+.dot::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 40px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--panel);padding:14px;border-radius:12px;margin:12px 0}
+.filtros label{display:grid;gap:4px;font-size:14px;font-weight:600;flex:1 1 170px}
+select,input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--pr)}
+label.ck{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-height:44px}
+button{font:inherit;color:var(--pr);font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--pr);background:transparent;color:var(--pr);cursor:pointer}
+button.on,button:hover{background:var(--pr);color:#fff}
+:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+.hero h1{max-width:20ch}
+@media(min-width:1000px){.lado{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}}
+h1 .ava{vertical-align:middle;margin-right:10px;width:56px;height:56px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.item{border-top:1px solid var(--line);padding:12px 0}
+.item p{margin:4px 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.ok{color:var(--cwb);font-weight:700}.erro{color:var(--cwb);font-weight:700}
+#dica{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:6px 10px;border-radius:8px;max-width:280px;display:none;z-index:9}
+svg.linha{width:100%;height:220px;display:block}
+svg.linha text{fill:var(--mute);font:12px Figtree,sans-serif}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="w"><b>De olho em Curitiba</b>
+<nav id="nav">
+<a href="#inicio">Início</a><a href="#curitiba">Curitiba</a><a href="#bairros">Bairros</a><a href="#projetos">Projetos</a><a href="#politicos">Políticos</a><a href="#estado">Paraná e Brasília</a><a href="#fontes">Fontes</a>
+</nav></div></header>
+<main id="app"><div class="w"><p>Carregando os dados…</p></div></main>
+<footer><div class="w">Painel cívico feito com dados públicos oficiais. Cada número tem a fonte ao lado; quando uma fonte não pôde ser lida, o painel diz isso em vez de estimar. Veja a página <a href="#fontes">Fontes</a>.</div></footer>
+<div id="dica"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
