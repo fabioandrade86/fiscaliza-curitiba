@@ -34,7 +34,7 @@ def arquivos_mensais() -> list[tuple[str, str]]:
     return sorted(por_data.items())
 
 
-def ler_csv(url: str):
+def ler_csv(url: str) -> list[dict]:
     bruto = pedir("GET", url, timeout=180).content
     for cod in ("utf-8-sig", "latin-1"):
         try:
@@ -42,7 +42,12 @@ def ler_csv(url: str):
             break
         except UnicodeDecodeError:
             continue
-    return csv.DictReader(io.StringIO(texto), delimiter=";")
+    cabecalho = texto.split("\n", 1)[0]
+    sep = ";" if cabecalho.count(";") >= cabecalho.count(",") else ","
+    linhas = []
+    for l in csv.DictReader(io.StringIO(texto), delimiter=sep):
+        linhas.append({(k or "").strip().upper(): v for k, v in l.items()})
+    return linhas
 
 
 def somar(destino: dict, linha: dict) -> None:
@@ -54,16 +59,27 @@ def arred(d: dict) -> dict:
     return {k: round(v, 2) for k, v in d.items()}
 
 
-def resumo_arquivo(data: str, url: str, completo: bool) -> dict:
-    ano = data[:4]
-    total, por_funcao, por_orgao, obras = {}, defaultdict(dict), defaultdict(dict), defaultdict(dict)
-    camara = {}
-    for l in ler_csv(url):
-        if (l.get("ANO_DOTACAO") or "").strip() != ano:
+def data_iso(v: str) -> str:
+    v = (v or "").strip()[:10]
+    m = re.match(r"(\d{2})/(\d{2})/(\d{4})", v)
+    return f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else v
+
+
+def resumo_arquivo(url: str) -> tuple[dict, dict | None]:
+    """Cada arquivo traz vários meses (coluna DATA), cada um com o acumulado do ano até aquela data.
+    Devolve o total de cada data e o detalhamento da data mais recente."""
+    linhas = [l for l in ler_csv(url) if (l.get("ANO_DOTACAO") or "").strip() == data_iso(l.get("DATA"))[:4]]
+    totais = defaultdict(dict)
+    for l in linhas:
+        somar(totais[data_iso(l.get("DATA"))], l)
+    if not totais:
+        return {}, None
+    data = max(totais)
+    total, por_funcao, por_orgao, obras, camara = {}, defaultdict(dict), defaultdict(dict), defaultdict(dict), {}
+    for l in linhas:
+        if data_iso(l.get("DATA")) != data:
             continue
         somar(total, l)
-        if not completo:
-            continue
         somar(por_funcao[(l.get("DS_FUNCAO") or "Não informado").strip().title()], l)
         orgao = (l.get("DS_ORGAO") or l.get("SIGLA_ORGAO") or "Não informado").strip()
         somar(por_orgao[orgao], l)
@@ -74,42 +90,43 @@ def resumo_arquivo(data: str, url: str, completo: bool) -> dict:
             o = obras[(acao, orgao)]
             somar(o, l)
             o.setdefault("_funcao", (l.get("DS_FUNCAO") or "").strip().title())
-    saida = {"data": data, "ano": int(ano), "total": arred(total)}
-    if completo:
-        saida["porFuncao"] = {k: arred(v) for k, v in sorted(por_funcao.items(), key=lambda kv: -kv[1].get("empenhado", 0))}
-        saida["porOrgao"] = {k: arred(v) for k, v in sorted(por_orgao.items(), key=lambda kv: -kv[1].get("empenhado", 0))}
-        saida["camaraMunicipal"] = arred(camara)
-        lista = []
-        for (acao, orgao), v in obras.items():
-            funcao = v.pop("_funcao", "")
-            if v.get("orcadoAtualizado", 0) <= 0 and v.get("empenhado", 0) <= 0:
-                continue
-            lista.append({"acao": acao, "orgao": orgao, "funcao": funcao, **arred(v),
-                          "bairros": bairros_citados(acao), "temas": temas_de(f"{acao} {funcao}")})
-        saida["investimentos"] = sorted(lista, key=lambda o: -o.get("empenhado", 0))[:400]
-    return saida
+    lista = []
+    for (acao, orgao), v in obras.items():
+        funcao = v.pop("_funcao", "")
+        if v.get("orcadoAtualizado", 0) <= 0 and v.get("empenhado", 0) <= 0:
+            continue
+        lista.append({"acao": acao, "orgao": orgao, "funcao": funcao, **arred(v),
+                      "bairros": bairros_citados(acao), "temas": temas_de(f"{acao} {funcao}")})
+    detalhe = {"data": data, "ano": int(data[:4]), "total": arred(total),
+               "porFuncao": {k: arred(v) for k, v in sorted(por_funcao.items(), key=lambda kv: -kv[1].get("empenhado", 0))},
+               "porOrgao": {k: arred(v) for k, v in sorted(por_orgao.items(), key=lambda kv: -kv[1].get("empenhado", 0))},
+               "camaraMunicipal": arred(camara),
+               "investimentos": sorted(lista, key=lambda o: -o.get("empenhado", 0))[:400]}
+    return {d: arred(t) for d, t in totais.items()}, detalhe
 
 
 def prefeitura() -> dict:
     arquivos = arquivos_mensais()
     if not arquivos:
         raise RuntimeError("nenhum CSV de saldos encontrado no espelho")
-    ultimo_do_ano = {}
-    for data, url in arquivos:
-        ultimo_do_ano[data[:4]] = (data, url)
-    anos = {}
-    mensal = defaultdict(list)
+    anos, posicoes = {}, {}
     recentes = [a for a in arquivos if int(a[0][:4]) >= ANO_ATUAL - 1]
-    for data, url in recentes:
-        completo = ultimo_do_ano[data[:4]][0] == data
-        r = resumo_arquivo(data, url, completo)
-        mensal[data[:4]].append({"data": data, **r["total"]})
-        if completo:
-            anos[data[:4]] = r
-        print(f"  saldos {data}: empenhado R$ {r['total'].get('empenhado', 0):,.2f}")
-    for ano, (data, url) in ultimo_do_ano.items():  # anos mais antigos: só o fechamento
-        if ano not in anos:
-            anos[ano] = resumo_arquivo(data, url, True)
+    for nome, url in recentes:
+        try:
+            totais, detalhe = resumo_arquivo(url)
+        except Exception as e:  # noqa: BLE001
+            print(f"  saldos {nome}: {e}")
+            continue
+        posicoes.update(totais)  # arquivo mais novo prevalece
+        if detalhe and detalhe["data"] >= anos.get(str(detalhe["ano"]), {}).get("data", ""):
+            anos[str(detalhe["ano"])] = detalhe
+        print(f"  saldos {nome}: datas {sorted(totais)}; empenhado na última R$ {(detalhe or {}).get('total', {}).get('empenhado', 0):,.2f}")
+    mensal = defaultdict(list)
+    for d in sorted(posicoes):
+        if posicoes[d].get("empenhado", 0) > 0:
+            mensal[d[:4]].append({"data": d, **posicoes[d]})
+    if not anos:
+        raise RuntimeError("os arquivos de saldos não trouxeram linhas do ano")
     return {"fonte": ESPELHO, "anos": anos, "mensal": dict(mensal), "arquivos": len(arquivos)}
 
 

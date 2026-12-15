@@ -13,7 +13,7 @@ import html
 import re
 from collections import defaultdict
 
-from comum import ANO_ATUAL, BRUTOS, gravar, get_json, numero, pedir, registrar_fonte, sem_acento
+from comum import ANO_ATUAL, BRUTOS, SEMENTE, gravar, ler, get_json, numero, pedir, registrar_fonte, sem_acento
 
 SITE = "https://www.assembleia.pr.leg.br"
 WS = "http://webservices.assembleia.pr.leg.br/api/public"
@@ -25,22 +25,36 @@ def limpar(s: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 
 
+SIGLAS = r"(?:PSD|PL|PT|PP|MDB|PSB|PSDB|PDT|PODE|PODEMOS|REPUBLICANOS|UNIÃO|UNIAO|NOVO|PSOL|CIDADANIA|AVANTE|SOLIDARIEDADE|PV|PCdoB|PCDOB|PRD|AGIR|MOBILIZA|DC|PMB|REDE)"
+
+
 def deputados() -> list[dict]:
+    """Lê os perfis pelos links /deputados/perfil/<id>, sem depender das classes da página."""
     pagina = pedir("GET", f"{SITE}/deputados/conheca").text
+    nomes, partidos, fotos = defaultdict(list), {}, {}
+    for m in re.finditer(r'<a\b[^>]*href="[^"]*/deputados/perfil/(\d+)[^"]*"[^>]*>(.*?)</a>', pagina, re.S | re.I):
+        ident, dentro = m.group(1), m.group(2)
+        for t in re.findall(r'(?:title|alt)="([^"]+)"', m.group(0)) + [limpar(dentro)]:
+            t = limpar(t)
+            if t and len(t) <= 60 and not re.search(r"perfil|saiba|ver mais|conhe", t, re.I) and not re.fullmatch(SIGLAS, t):
+                nomes[ident].append(t)
+        img = re.search(r'<img[^>]+src="([^"]+)"', dentro)
+        if img and ident not in fotos:
+            fotos[ident] = img.group(1)
+        depois = re.sub(r"<[^>]+>", " ", pagina[m.end():m.end() + 800])
+        sig = re.search(r"\b" + SIGLAS + r"\b", depois)
+        if sig and ident not in partidos:
+            partidos[ident] = sig.group(0)
     saida = []
-    for bloco in pagina.split('<div class="deputado-card')[1:]:
-        m_id = re.search(r'/deputados/perfil/(\d+)', bloco)
-        m_nome = re.search(r"<h3[^>]*>(.*?)</h3>", bloco, re.S)
-        m_part = re.search(r'italic">\s*([^<]+)<', bloco)
-        m_img = re.search(r'<img[^>]+src="([^"]+)"', bloco)
-        if not (m_id and m_nome):
-            continue
-        foto = m_img.group(1) if m_img else ""
+    for ident, lista in nomes.items():
+        nome = max(lista, key=len)
+        nome = re.sub(r"^(Deputad[oa]|Dep\.)\s+", "", nome, flags=re.I)
+        foto = fotos.get(ident, "")
         if foto.startswith("/"):
             foto = SITE + foto
-        saida.append({"id": f"alep-{m_id.group(1)}", "idFonte": m_id.group(1), "nome": limpar(m_nome.group(1)).title(),
-                      "partido": limpar(m_part.group(1)) if m_part else "", "foto": foto, "cargo": "Deputado(a) estadual",
-                      "esfera": "estadual", "fonte": f"{SITE}/deputados/perfil/{m_id.group(1)}"})
+        saida.append({"id": f"alep-{ident}", "idFonte": ident, "nome": nome.title() if nome.isupper() else nome,
+                      "partido": partidos.get(ident, ""), "foto": foto, "cargo": "Deputado(a) estadual",
+                      "esfera": "estadual", "fonte": f"{SITE}/deputados/perfil/{ident}"})
     if len(saida) < 40:
         raise RuntimeError(f"só {len(saida)} deputados lidos; o layout da página pode ter mudado")
     return saida
@@ -104,7 +118,10 @@ def main() -> None:
         registrar_fonte("alep_deputados", True, "Deputados estaduais (site da ALEP)", len(deps), f"{SITE}/deputados/conheca")
     except Exception as e:  # noqa: BLE001
         registrar_fonte("alep_deputados", False, str(e)[:200], 0, f"{SITE}/deputados/conheca")
-        return
+        # segue com a lista conferida à mão, para que proposições e diárias ainda casem pelo nome
+        deps = (ler(SEMENTE / "alep_deputados.json", {}) or {}).get("itens") or []
+        if not deps:
+            return
     try:
         props = proposicoes(deps)
         gravar(BRUTOS / "alep_proposicoes.json", props)
